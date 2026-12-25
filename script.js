@@ -1,4 +1,3 @@
-// Menu mobile
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
@@ -17,23 +16,20 @@ if (toggle && nav) {
   });
 }
 
-// Année dynamique
 const yearEl = document.querySelector("#year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-// Barre de progression
 const progressBar = document.querySelector(".scroll-progress");
 if (progressBar) {
-  const updateProgress = () => {
+  const update = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
     progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
   };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 }
 
-// Accordéon FAQ
 document.querySelectorAll(".faq-question").forEach((btn) => {
   btn.addEventListener("click", () => {
     const item = btn.closest(".faq-item");
@@ -54,7 +50,6 @@ document.querySelectorAll(".faq-question").forEach((btn) => {
   });
 });
 
-// Révélation au défilement
 const reveals = document.querySelectorAll(".reveal");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
