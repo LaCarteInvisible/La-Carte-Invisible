@@ -5,7 +5,6 @@ if (toggle && nav) {
   toggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Fermer la navigation" : "Ouvrir la navigation");
   });
 
   nav.querySelectorAll("a").forEach((link) => {
@@ -49,6 +48,22 @@ document.querySelectorAll(".faq-question").forEach((btn) => {
     }
   });
 });
+
+const copyBtn = document.querySelector("#copy-email");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const email = copyBtn.dataset.email || "";
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = "Adresse copiée ✓";
+      setTimeout(() => {
+        copyBtn.textContent = "Copier l'adresse";
+      }, 2200);
+    } catch {
+      copyBtn.textContent = email;
+    }
+  });
+}
 
 const reveals = document.querySelectorAll(".reveal");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
